@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0b11" />
+  <meta
+    name="description"
+    content="MovieLux — a premium home for anime, film and television. Stream in high quality and keep your watchlist perfectly organized."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Cairo:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <title>MovieLux — Anime, Movies & TV Series</title>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+  <script>
+    // MovieLux is a Vite + React app served by a dev server. If index.html
+    // is opened directly from disk (file://), browsers block ES module
+    // loading and the app can't boot — show a helpful message instead of a
+    // blank page. Once React mounts, it replaces #root and this never shows.
+    window.setTimeout(function () {
+      var root = document.getElementById("root");
+      if (root && root.childElementCount === 0) {
+        root.innerHTML =
+          '<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#0b0b11;color:#e5e5e5;font-family:Inter,system-ui,sans-serif;text-align:center">' +
+          '<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em">Movie<span style="color:#8b5cf6">Lux</span></div>' +
+          '<p style="max-width:440px;margin:0;font-size:14px;line-height:1.7;color:#a1a1aa">This app is served by a dev server and can\'t run directly from this file. Open the preview or run ' +
+          '<code style="background:#1c1c24;padding:2px 8px;border-radius:6px">bun run dev</code>' +
+          ' and visit <strong>http://localhost:5173</strong>.</p>' +
+          '<p style="margin:0;font-size:13px;color:#8b5cf6">لا يمكن تشغيل الموقع مباشرة من الملف — استخدم المعاينة أو شغّل خادم التطوير ثم افتح http://localhost:5173</p>' +
+          '</div>';
+      }
+    }, 2000);
+  </script>
+</body>
+
+</html>
